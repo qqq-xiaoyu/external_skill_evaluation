@@ -1,0 +1,17 @@
+name: "external_skill_evaluation"
+title: "Evaluate and Install External Skills"
+description: "Evaluate a skill, tool, or repository from a shared link and install and verify the parts that fit when the user asks."
+category: "Learning and customization"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  history:
+    - date: "2026-12-20"
+      change: "Created from repeated link evaluation and installation requests where long explanations stalled progress."
+    - date: "2026-12-21"
+      change: "Added the local static scan plus manual script review before install, concrete blocker reporting instead of a generic safety verdict, acceptance samples with the new skill count, and stop and progress handling after repeated corrections."
+    - date: "2026-12-23"
+      change: "One install decision now covers every named stage and is passed into each subagent brief, the scanned commit is pinned and re-cloned as pinned if the temp clone is gone, a declined acceptance sample is respected, and skills.sh is no longer a source or quality signal after its poisoning."
+    - date: "2026-12-24"
+      change: "After six more installs each needed a separate acknowledgement, one of them asked before the review existed and one leaving the user to ask whether there was a risk, the scan and manual review now finish before any required acknowledgement and the findings, actual risk, and exact subset go in that same message. Install choices are worded as informed decisions covering the named stages. Skill counts are enumerated on one stated basis with pack subskills counted separately, after a pack install produced three different totals in one evening."
