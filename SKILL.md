@@ -48,6 +48,38 @@
 
 - When the user says to stop or forget it, stop at once without persuading or asking why. Say in one sentence whether money was spent and whether anything half finished remains.
 
+## Score before deciding
+
+Score each candidate out of 100 and show the table with the verdict; the
+total informs, never replaces, the manual review above.
+
+| Dimension | Points | What earns them |
+| --- | ---: | --- |
+| Fit / gap filled | 25 | Solves a named gap; no close duplicate already installed |
+| Source trust | 20 | Original repo/publisher, maintained, clear license |
+| Safety | 25 | No unexplained code exec, credential, payment, or data egress |
+| Cost / dependencies | 15 | Free or cheap, few/heavy deps avoided, no new account needed |
+| Verifiability | 15 | Small real sample or read-only trial possible before trusting it |
+
+Rough guide: 75+ install, 55–74 install part or trial first, below 55 skip
+unless the user names a reason the table misses. Any hard blocker (payment,
+credential, destructive step) overrides the score.
+
+### Known scanner false positives
+
+Check these against the actual code before counting them as risk; each is
+expected behaviour when it matches the skill's stated purpose and destination:
+
+- Sending an API key to that provider's own official API endpoint.
+- Fetching a named public source (docs, feeds, public repos) the skill exists to read.
+- A shipped binary runtime or compiled helper that text scanning cannot audit — note it as unaudited, not as malicious.
+- `eval`/`exec`/shell use confined to the skill's own templates or a sandboxed runner, with no untrusted input reaching it.
+- Reading local config/credential files the user explicitly connected for that skill.
+- Telemetry or update checks to the publisher's own domain, disclosed in the docs — flag it, let the user decide, do not auto-reject.
+
+Anything outside this list, or matching it but pointing at an unexpected
+destination, is a real finding: name the file, behaviour, and destination.
+
 ## Verify and report
 
 - Verify an install by discovery and by a harmless real run of its main entry point or a representative read-only command, not by file presence alone.
@@ -59,6 +91,24 @@
 - Give the user a short example of how to invoke the new capability in their own words, without internal commands.
 
 - When verification fails, say so directly, leave the work in a recoverable state, and offer the specific fix or removal as the next decision.
+
+## Re-check after installing, and scan your own
+
+- **Day 7 / day 14 review.** When an install finishes, record the date and
+  what would prove it was worth it. At about 7 and again 14 days, check for
+  real use (invocations, outputs the user kept, time saved) and whether it
+  caused friction, breakage, or unexpected network/credential use. No use
+  evidence by day 14: say so plainly and offer removal; do not keep it on
+  hope. Fold the result into the install record so the next similar
+  candidate starts from evidence.
+- **Periodic self-scan.** On a regular cadence (e.g. with the weekly
+  review, or whenever several skills were added since the last scan), run
+  the same static scan plus manual spot-check over the already-installed
+  custom skills, not just new candidates. Compare against the previous
+  report: new findings, changed files, and stale skills nobody uses are the
+  signal; unchanged known false positives (above) are not re-litigated.
+  Report only what changed or needs a decision, and never delete or disable
+  a skill from a scan alone without the user's approval.
 
 ## Available connectors
 

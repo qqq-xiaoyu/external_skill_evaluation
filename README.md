@@ -26,6 +26,16 @@ it fits". It encodes the workflow that kept those requests from stalling:
   small acceptance sample, not file presence alone.
 - **Report honestly.** What was installed, what was skipped and why, what
   verification actually returned, and what remains untested.
+- **Score it.** A 100-point table (fit, source trust, safety, cost,
+  verifiability) shown with the verdict; hard blockers override the score.
+- **Know the false positives.** A short list of expected scanner hits
+  (key to its own official API, named public fetches, binary runtimes…)
+  checked against the code instead of re-litigated every scan.
+- **Re-check after installing.** Day 7 and day 14 reviews for real use;
+  no evidence by day 14 means offer removal.
+- **Scan your own, periodically.** The same scan over already-installed
+  custom skills, diffed against the last report; only changes and
+  decisions get reported.
 
 ## Usage
 
