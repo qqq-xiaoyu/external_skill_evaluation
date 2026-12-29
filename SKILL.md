@@ -80,6 +80,47 @@ expected behaviour when it matches the skill's stated purpose and destination:
 Anything outside this list, or matching it but pointing at an unexpected
 destination, is a real finding: name the file, behaviour, and destination.
 
+### Beyond text scanning: binaries, sandbox, dependencies
+
+Text scanning cannot audit compiled code or runtime behaviour, so add these
+three layers whenever the candidate ships or downloads executables,
+installers, or third-party dependencies. Report each layer's result (or
+that it could not run) with the verdict; a layer that did not run is
+unaudited, not passed.
+
+- **Binary / installer hash reputation.** For every shipped or downloaded
+  binary, installer, or archive: compute its SHA-256 locally, compare it
+  against the publisher's own published checksum or signature when one
+  exists, and look the hash up (hash only, never the file) in a reputation
+  source such as a VirusTotal hash search. Only look up hashes of public
+  release files; never upload a file, and never send hashes of private,
+  user-owned, or internally built files anywhere. A checksum/signature
+  mismatch, or a hash flagged malicious, is a hard stop. An unknown hash
+  proves nothing either way — say so, and lean on the sandbox layer.
+  Note anything the installer itself downloads at install or run time;
+  that payload needs the same check, pinned to a version and hash.
+- **Sandbox trial run.** Before trusting it on real data, run the
+  candidate once in isolation: a throwaway temp directory, no real
+  credentials, accounts, or private files reachable, network off or
+  restricted to the destinations already reviewed, least privilege (never
+  sudo/admin for a trial), a harmless representative input, and a time
+  limit. Observe what it actually does — files written outside its folder,
+  processes spawned, network destinations contacted — and compare against
+  what the docs and scripts promised. Discard the sandbox afterwards.
+  Unexpected egress, credential/config reads, or persistence attempts are
+  real findings. If it cannot be sandboxed on this machine, do not run it
+  unsandboxed to compensate; report the runtime behaviour as unaudited.
+- **Dependency vulnerability check.** Inventory the manifests and
+  lockfiles (direct and transitive), confirm versions are pinned, and
+  check the named packages/versions against a known-vulnerability source
+  (e.g. OSV, `pip-audit`, `npm audit`) — package names and versions only,
+  never private code. Also flag install-time scripts, typosquat-looking
+  package names, and abandoned or single-maintainer packages with broad
+  permissions. A known high/critical vulnerability in a reachable
+  dependency blocks that subset until it is pinned or upgraded past the
+  fix; an unpinned dependency that can silently change under the skill is
+  a finding even with no current CVE.
+
 ## Verify and report
 
 - Verify an install by discovery and by a harmless real run of its main entry point or a representative read-only command, not by file presence alone.

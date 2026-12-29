@@ -36,6 +36,14 @@ it fits". It encodes the workflow that kept those requests from stalling:
 - **Scan your own, periodically.** The same scan over already-installed
   custom skills, diffed against the last report; only changes and
   decisions get reported.
+- **Beyond text scanning.** When a candidate ships binaries, installers,
+  or dependencies: local SHA-256 checked against the publisher's
+  checksum/signature plus a hash-only reputation lookup (public release
+  files only — files are never uploaded, and hashes of private files are
+  never sent anywhere), an isolated sandbox trial run with no real
+  credentials or private data, and a dependency vulnerability check over
+  pinned direct and transitive versions. A layer that could not run is
+  reported as unaudited, not passed.
 
 ## Usage
 
